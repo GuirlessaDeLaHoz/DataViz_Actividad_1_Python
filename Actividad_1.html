@@ -1,0 +1,2562 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Actividad #1 (Python): &#8212; Actividad 1 - Visualización de Datos</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Actividad_1';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Actividad #1 (Python): Análisis de costos de seguros médicos" href="markdown.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="markdown.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/Aseguradora.png" class="logo__image only-light" alt="Actividad 1 - Visualización de Datos - Home"/>
+    <script>document.write(`<img src="_static/Aseguradora.png" class="logo__image only-dark" alt="Actividad 1 - Visualización de Datos - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="markdown.html">
+                    Actividad #1 (Python): Análisis de costos de seguros médicos
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Actividad #1 (Python):</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FActividad_1.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/Actividad_1.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Actividad #1 (Python):</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-cargue-de-datos"><strong>1. Librerias y Cargue de Datos</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones"><strong>1.1. Funciones:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-basica"><strong>2. Exploración Basica:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#valores-unicos"><strong>2.1. Valores Unicos</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#valores-faltantes"><strong>2.2. Valores Faltantes:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-despcriptivo-eda"><strong>3. Análisis Despcriptivo (EDA):</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-variables-numericas"><strong>3.1. Resumen Variables Numéricas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-variables-categoricas"><strong>3.2. Resumen Variables Categoricas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruebas-de-normalidad"><strong>3.3. Pruebas de Normalidad:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histogramas"><strong>3.4. Histogramas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots"><strong>3.5. Boxplots:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots-cruzados"><strong>3.5.1 Boxplots Cruzados:</strong></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots-individuales"><strong>3.5.2. Boxplots Individuales:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlacion"><strong>3.6. Correlación:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scarletplot"><strong>3.7. ScarletPlot:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contrastacion-de-hipotesis"><strong>4. Contrastación de Hipótesis:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existen-diferencias-significativas-en-los-cargos-segun-habito-de-fumar"><strong>4.1. ¿Existen diferencias significativas en los cargos según hábito de fumar?</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existen-diferencias-de-cargos-entre-regiones"><strong>4.2. ¿Existen diferencias de cargos entre regiones?</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discusion-final"><strong>5. Discusión Final:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#factores-mas-influyentes-en-los-cargos"><strong>5.1. Factores mas Influyentes en los Cargos:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recomendaciones-practicas-para-una-aseguradora"><strong>5.2. Recomendaciones Practicas para una aseguradora:</strong></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="actividad-1-python">
+<h1><strong>Actividad #1 (Python):</strong><a class="headerlink" href="#actividad-1-python" title="Link to this heading">#</a></h1>
+<section id="librerias-y-cargue-de-datos">
+<h2><strong>1. Librerias y Cargue de Datos</strong><a class="headerlink" href="#librerias-y-cargue-de-datos" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">shapiro</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.multicomp</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise_tukeyhsd</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv&quot;</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>sex</th>
+      <th>bmi</th>
+      <th>children</th>
+      <th>smoker</th>
+      <th>region</th>
+      <th>charges</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>19</td>
+      <td>female</td>
+      <td>27.900</td>
+      <td>0</td>
+      <td>yes</td>
+      <td>southwest</td>
+      <td>16884.92400</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>18</td>
+      <td>male</td>
+      <td>33.770</td>
+      <td>1</td>
+      <td>no</td>
+      <td>southeast</td>
+      <td>1725.55230</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>28</td>
+      <td>male</td>
+      <td>33.000</td>
+      <td>3</td>
+      <td>no</td>
+      <td>southeast</td>
+      <td>4449.46200</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>33</td>
+      <td>male</td>
+      <td>22.705</td>
+      <td>0</td>
+      <td>no</td>
+      <td>northwest</td>
+      <td>21984.47061</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>32</td>
+      <td>male</td>
+      <td>28.880</td>
+      <td>0</td>
+      <td>no</td>
+      <td>northwest</td>
+      <td>3866.85520</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="funciones">
+<h3><strong>1.1. Funciones:</strong><a class="headerlink" href="#funciones" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resumen_estadistico</span><span class="p">(</span><span class="n">dataframe</span><span class="p">,</span> <span class="n">decimales</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>    
+    <span class="c1"># Seleccionar solo columnas numéricas</span>
+    <span class="n">columnas_numericas</span> <span class="o">=</span> <span class="n">dataframe</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span>
+    
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columnas_numericas</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No hay variables numéricas en el DataFrame&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    
+    <span class="c1"># Crear diccionario para almacenar las estadísticas</span>
+    <span class="n">estadisticas</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Nulos&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Media&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Mediana&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Desv. Estándar&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Mínimo&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Máximo&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Q1 (25%)&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Q2 (50%)&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Q3 (75%)&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Rango Intercuartílico&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Asimetría&#39;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s1">&#39;Curtosis&#39;</span><span class="p">:</span> <span class="p">[]</span>
+    <span class="p">}</span>
+    
+    <span class="k">for</span> <span class="n">columna</span> <span class="ow">in</span> <span class="n">columnas_numericas</span><span class="p">:</span>
+        <span class="n">datos</span> <span class="o">=</span> <span class="n">dataframe</span><span class="p">[</span><span class="n">columna</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>  <span class="c1"># Eliminar valores nulos</span>
+        
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;N&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">datos</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Nulos&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dataframe</span><span class="p">[</span><span class="n">columna</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Media&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">datos</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Mediana&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">datos</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Desv. Estándar&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Mínimo&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">datos</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Máximo&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">datos</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Q1 (25%)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Q2 (50%)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Q3 (75%)&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="mi">75</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Rango Intercuartílico&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Asimetría&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">datos</span><span class="o">.</span><span class="n">skew</span><span class="p">())</span>
+            <span class="n">estadisticas</span><span class="p">[</span><span class="s1">&#39;Curtosis&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">datos</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">())</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">estadisticas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">estadisticas</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    
+    <span class="c1"># Crear DataFrame con las estadísticas</span>
+    <span class="n">df_estadisticas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">estadisticas</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">columnas_numericas</span><span class="p">)</span>
+    
+    <span class="c1"># Transponer para que las medidas sean filas y las variables columnas</span>
+    <span class="n">df_estadisticas</span> <span class="o">=</span> <span class="n">df_estadisticas</span><span class="o">.</span><span class="n">T</span>
+    
+    <span class="c1"># Redondear valores numéricos</span>
+    <span class="n">df_estadisticas</span> <span class="o">=</span> <span class="n">df_estadisticas</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimales</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">df_estadisticas</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columna</span><span class="p">):</span>
+    <span class="n">conteo</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">columna</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">porcentaje</span> <span class="o">=</span> <span class="p">(</span><span class="n">conteo</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
+
+    <span class="n">tabla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s1">&#39;Conteo&#39;</span><span class="p">:</span> <span class="n">conteo</span><span class="p">,</span>
+        <span class="s1">&#39;Porcentaje (%)&#39;</span><span class="p">:</span> <span class="n">porcentaje</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">tabla</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resumen_categorica</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columna</span><span class="p">):</span>
+    <span class="n">serie</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">columna</span><span class="p">]</span>
+    
+    <span class="c1"># Cálculo de estadísticas básicas</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">serie</span><span class="p">)</span>
+    <span class="n">nulos</span> <span class="o">=</span> <span class="n">serie</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">moda</span> <span class="o">=</span> <span class="n">serie</span><span class="o">.</span><span class="n">mode</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">serie</span><span class="o">.</span><span class="n">mode</span><span class="p">()</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">freq_moda</span> <span class="o">=</span> <span class="n">serie</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">serie</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">categorias</span> <span class="o">=</span> <span class="n">serie</span><span class="o">.</span><span class="n">nunique</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+    <span class="c1"># Tabla de frecuencias</span>
+    <span class="n">freq_abs</span> <span class="o">=</span> <span class="n">serie</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">freq_rel</span> <span class="o">=</span> <span class="p">(</span><span class="n">serie</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    
+    <span class="n">tabla_frecuencias</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s2">&quot;Categoría&quot;</span><span class="p">:</span> <span class="n">freq_abs</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+        <span class="s2">&quot;Frecuencia Absoluta&quot;</span><span class="p">:</span> <span class="n">freq_abs</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="s2">&quot;Frecuencia Relativa&quot;</span><span class="p">:</span> <span class="n">freq_rel</span><span class="o">.</span><span class="n">values</span>
+    <span class="p">})</span>
+    
+    <span class="c1"># Tabla resumen con formato similar a la imagen</span>
+    <span class="n">resumen_data</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Estadístico&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="s2">&quot;Nulos&quot;</span><span class="p">,</span> <span class="s2">&quot;Moda&quot;</span><span class="p">,</span> <span class="s2">&quot;Frecuencia Moda&quot;</span><span class="p">,</span> <span class="s2">&quot;Categorías Únicas&quot;</span><span class="p">],</span>
+        <span class="s2">&quot;Valor&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">nulos</span><span class="p">,</span> <span class="n">moda</span><span class="p">,</span> <span class="n">freq_moda</span><span class="p">,</span> <span class="n">categorias</span><span class="p">]</span>
+    <span class="p">}</span>
+    
+    <span class="n">tabla_resumen</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resumen_data</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">tabla_frecuencias</span><span class="p">,</span> <span class="n">tabla_resumen</span>
+
+<span class="c1"># Función para mostrar las tablas con estilo similar a la imagen</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar_tablas</span><span class="p">(</span><span class="n">tabla_frecuencias</span><span class="p">,</span> <span class="n">tabla_resumen</span><span class="p">,</span> <span class="n">titulo</span><span class="p">):</span>
+    <span class="c1"># Estilo para la tabla de resumen</span>
+    <span class="n">resumen_styled</span> <span class="o">=</span> <span class="n">tabla_resumen</span><span class="o">.</span><span class="n">style</span> \
+        <span class="o">.</span><span class="n">set_caption</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Resumen de Variable: </span><span class="si">{</span><span class="n">titulo</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">set_table_styles</span><span class="p">([</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;caption&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;font-size&#39;</span><span class="p">,</span> <span class="s1">&#39;16pt&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;font-weight&#39;</span><span class="p">,</span> <span class="s1">&#39;bold&#39;</span><span class="p">),</span> 
+                                             <span class="p">(</span><span class="s1">&#39;margin-bottom&#39;</span><span class="p">,</span> <span class="s1">&#39;10px&#39;</span><span class="p">)]},</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;thead th&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;background-color&#39;</span><span class="p">,</span> <span class="s1">&#39;#0f5877&#39;</span><span class="p">),</span> 
+                                              <span class="p">(</span><span class="s1">&#39;font-weight&#39;</span><span class="p">,</span> <span class="s1">&#39;bold&#39;</span><span class="p">),</span>
+                                              <span class="p">(</span><span class="s1">&#39;text-align&#39;</span><span class="p">,</span> <span class="s1">&#39;center&#39;</span><span class="p">)]},</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;td&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;text-align&#39;</span><span class="p">,</span> <span class="s1">&#39;center&#39;</span><span class="p">)]}</span>
+        <span class="p">])</span> \
+        <span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;index&quot;</span><span class="p">)</span>
+    
+    <span class="c1"># Estilo para la tabla de frecuencias</span>
+    <span class="n">frecuencias_styled</span> <span class="o">=</span> <span class="n">tabla_frecuencias</span><span class="o">.</span><span class="n">style</span> \
+        <span class="o">.</span><span class="n">set_caption</span><span class="p">(</span><span class="s2">&quot;Distribución de Frecuencias&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">set_table_styles</span><span class="p">([</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;caption&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;font-size&#39;</span><span class="p">,</span> <span class="s1">&#39;14pt&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;font-weight&#39;</span><span class="p">,</span> <span class="s1">&#39;bold&#39;</span><span class="p">),</span>
+                                             <span class="p">(</span><span class="s1">&#39;margin-bottom&#39;</span><span class="p">,</span> <span class="s1">&#39;10px&#39;</span><span class="p">)]},</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;thead th&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;background-color&#39;</span><span class="p">,</span> <span class="s1">&#39;#0f5877&#39;</span><span class="p">),</span> 
+                                              <span class="p">(</span><span class="s1">&#39;font-weight&#39;</span><span class="p">,</span> <span class="s1">&#39;bold&#39;</span><span class="p">),</span>
+                                              <span class="p">(</span><span class="s1">&#39;text-align&#39;</span><span class="p">,</span> <span class="s1">&#39;center&#39;</span><span class="p">)]},</span>
+            <span class="p">{</span><span class="s1">&#39;selector&#39;</span><span class="p">:</span> <span class="s1">&#39;td&#39;</span><span class="p">,</span> <span class="s1">&#39;props&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="s1">&#39;text-align&#39;</span><span class="p">,</span> <span class="s1">&#39;center&#39;</span><span class="p">)]}</span>
+        <span class="p">])</span> \
+        <span class="o">.</span><span class="n">format</span><span class="p">({</span><span class="s2">&quot;Frecuencia Relativa&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.2f}</span><span class="s2">%&quot;</span><span class="p">})</span> \
+        <span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;index&quot;</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">resumen_styled</span><span class="p">,</span> <span class="n">frecuencias_styled</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="exploracion-basica">
+<h2><strong>2. Exploración Basica:</strong><a class="headerlink" href="#exploracion-basica" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 1338 entries, 0 to 1337
+Data columns (total 7 columns):
+ #   Column    Non-Null Count  Dtype  
+---  ------    --------------  -----  
+ 0   age       1338 non-null   int64  
+ 1   sex       1338 non-null   object 
+ 2   bmi       1338 non-null   float64
+ 3   children  1338 non-null   int64  
+ 4   smoker    1338 non-null   object 
+ 5   region    1338 non-null   object 
+ 6   charges   1338 non-null   float64
+dtypes: float64(2), int64(2), object(3)
+memory usage: 73.3+ KB
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">columns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Index([&#39;age&#39;, &#39;sex&#39;, &#39;bmi&#39;, &#39;children&#39;, &#39;smoker&#39;, &#39;region&#39;, &#39;charges&#39;], dtype=&#39;object&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+<p>En este primer vistazo, podemos observar que el <em>dataset</em> cuenta con <strong>7 variables</strong> y <strong>1338 registros</strong>, donde cada fila representa a una persona asegurada.<br />
+Los datos no presentan valores nulos, es decir, no existen valores faltantes (es necesario corroborarlo).</p>
+<p>En cuanto a los tipos de datos, se identifican:</p>
+<ul class="simple">
+<li><p><strong>2 columnas enteras</strong>: <code class="docutils literal notranslate"><span class="pre">age</span></code>, <code class="docutils literal notranslate"><span class="pre">children</span></code></p></li>
+<li><p><strong>2 columnas decimales</strong>: <code class="docutils literal notranslate"><span class="pre">bmi</span></code>, <code class="docutils literal notranslate"><span class="pre">charges</span></code></p></li>
+<li><p><strong>3 columnas categóricas</strong>: <code class="docutils literal notranslate"><span class="pre">sex</span></code>, <code class="docutils literal notranslate"><span class="pre">smoker</span></code>, <code class="docutils literal notranslate"><span class="pre">region</span></code></p></li>
+</ul>
+<section id="valores-unicos">
+<h3><strong>2.1. Valores Unicos</strong><a class="headerlink" href="#valores-unicos" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;age&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>age</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>18</th>
+      <td>69</td>
+      <td>5.16</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>68</td>
+      <td>5.08</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>52</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>50</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>47</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>51</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>29</td>
+      <td>2.17</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>49</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>54</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>53</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>28</td>
+      <td>2.09</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>27</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>57</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>55</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>56</th>
+      <td>26</td>
+      <td>1.94</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>58</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>59</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>39</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>62</th>
+      <td>23</td>
+      <td>1.72</td>
+    </tr>
+    <tr>
+      <th>60</th>
+      <td>23</td>
+      <td>1.72</td>
+    </tr>
+    <tr>
+      <th>63</th>
+      <td>23</td>
+      <td>1.72</td>
+    </tr>
+    <tr>
+      <th>61</th>
+      <td>23</td>
+      <td>1.72</td>
+    </tr>
+    <tr>
+      <th>64</th>
+      <td>22</td>
+      <td>1.64</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;bmi&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>bmi</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>32.300</th>
+      <td>13</td>
+      <td>0.97</td>
+    </tr>
+    <tr>
+      <th>28.310</th>
+      <td>9</td>
+      <td>0.67</td>
+    </tr>
+    <tr>
+      <th>31.350</th>
+      <td>8</td>
+      <td>0.60</td>
+    </tr>
+    <tr>
+      <th>28.880</th>
+      <td>8</td>
+      <td>0.60</td>
+    </tr>
+    <tr>
+      <th>30.875</th>
+      <td>8</td>
+      <td>0.60</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>21.500</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>39.710</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>32.870</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>44.700</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>30.970</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+  </tbody>
+</table>
+<p>548 rows × 2 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;charges&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>charges</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1639.56310</th>
+      <td>2</td>
+      <td>0.15</td>
+    </tr>
+    <tr>
+      <th>27808.72510</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>1826.84300</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>11090.71780</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>39611.75770</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>46718.16325</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>3208.78700</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>37829.72420</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>21259.37795</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>2721.32080</th>
+      <td>1</td>
+      <td>0.07</td>
+    </tr>
+  </tbody>
+</table>
+<p>1337 rows × 2 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;children&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>children</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>574</td>
+      <td>42.90</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>324</td>
+      <td>24.22</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>240</td>
+      <td>17.94</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>157</td>
+      <td>11.73</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>25</td>
+      <td>1.87</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>18</td>
+      <td>1.35</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;region&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>region</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>southeast</th>
+      <td>364</td>
+      <td>27.20</td>
+    </tr>
+    <tr>
+      <th>southwest</th>
+      <td>325</td>
+      <td>24.29</td>
+    </tr>
+    <tr>
+      <th>northwest</th>
+      <td>325</td>
+      <td>24.29</td>
+    </tr>
+    <tr>
+      <th>northeast</th>
+      <td>324</td>
+      <td>24.22</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;sex&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>sex</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>male</th>
+      <td>676</td>
+      <td>50.52</td>
+    </tr>
+    <tr>
+      <th>female</th>
+      <td>662</td>
+      <td>49.48</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_categorias</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">&quot;smoker&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Conteo</th>
+      <th>Porcentaje (%)</th>
+    </tr>
+    <tr>
+      <th>smoker</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>no</th>
+      <td>1064</td>
+      <td>79.52</td>
+    </tr>
+    <tr>
+      <th>yes</th>
+      <td>274</td>
+      <td>20.48</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Al revisar los valores observados, se confirma que no existen registros mal tabulados y es posible apreciar, de manera preliminar, cómo se distribuyen las proporciones de las variables.</p>
+</section>
+<section id="valores-faltantes">
+<h3><strong>2.2. Valores Faltantes:</strong><a class="headerlink" href="#valores-faltantes" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">(),</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">yticklabels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;plasma&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Mapa de calor de valores faltantes&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8d80383e90c14db737431510afa1f26138bcf2a421d1ca0f3145a869fb815543.png" src="_images/8d80383e90c14db737431510afa1f26138bcf2a421d1ca0f3145a869fb815543.png" />
+</div>
+</div>
+<p>Podemos observar en el mapa de calor que no existen valores faltantes, lo cual nos permite continuar de manera segura con nuestro análisis.</p>
+</section>
+</section>
+<section id="analisis-despcriptivo-eda">
+<h2><strong>3. Análisis Despcriptivo (EDA):</strong><a class="headerlink" href="#analisis-despcriptivo-eda" title="Link to this heading">#</a></h2>
+<section id="resumen-variables-numericas">
+<h3><strong>3.1. Resumen Variables Numéricas:</strong><a class="headerlink" href="#resumen-variables-numericas" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_estadistico</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>bmi</th>
+      <th>children</th>
+      <th>charges</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>N</th>
+      <td>1338.00</td>
+      <td>1338.00</td>
+      <td>1338.00</td>
+      <td>1338.00</td>
+    </tr>
+    <tr>
+      <th>Nulos</th>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Media</th>
+      <td>39.21</td>
+      <td>30.66</td>
+      <td>1.09</td>
+      <td>13270.42</td>
+    </tr>
+    <tr>
+      <th>Mediana</th>
+      <td>39.00</td>
+      <td>30.40</td>
+      <td>1.00</td>
+      <td>9382.03</td>
+    </tr>
+    <tr>
+      <th>Desv. Estándar</th>
+      <td>14.05</td>
+      <td>6.10</td>
+      <td>1.21</td>
+      <td>12110.01</td>
+    </tr>
+    <tr>
+      <th>Mínimo</th>
+      <td>18.00</td>
+      <td>15.96</td>
+      <td>0.00</td>
+      <td>1121.87</td>
+    </tr>
+    <tr>
+      <th>Máximo</th>
+      <td>64.00</td>
+      <td>53.13</td>
+      <td>5.00</td>
+      <td>63770.43</td>
+    </tr>
+    <tr>
+      <th>Q1 (25%)</th>
+      <td>27.00</td>
+      <td>26.30</td>
+      <td>0.00</td>
+      <td>4740.29</td>
+    </tr>
+    <tr>
+      <th>Q2 (50%)</th>
+      <td>39.00</td>
+      <td>30.40</td>
+      <td>1.00</td>
+      <td>9382.03</td>
+    </tr>
+    <tr>
+      <th>Q3 (75%)</th>
+      <td>51.00</td>
+      <td>34.69</td>
+      <td>2.00</td>
+      <td>16639.91</td>
+    </tr>
+    <tr>
+      <th>Rango Intercuartílico</th>
+      <td>24.00</td>
+      <td>8.40</td>
+      <td>2.00</td>
+      <td>11899.63</td>
+    </tr>
+    <tr>
+      <th>Asimetría</th>
+      <td>0.06</td>
+      <td>0.28</td>
+      <td>0.94</td>
+      <td>1.52</td>
+    </tr>
+    <tr>
+      <th>Curtosis</th>
+      <td>-1.25</td>
+      <td>-0.05</td>
+      <td>0.20</td>
+      <td>1.61</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Age (Edad):</strong><br />
+Podemos observar que la <em>mediana</em> (<strong>39.00</strong>) y la <em>media</em> (<strong>39.21</strong>) son similares, lo cual nos da indicios de una distribución simétrica. La <em>desviación estándar</em> (<strong>14.05</strong>) refleja una variabilidad moderada alrededor de la media.  Las edades oscilan entre los <strong>18</strong> y los <strong>64 años</strong>. En cuanto a la <em>asimetría</em> (<strong>0.06</strong>), esta sugiere una distribución casi perfectamente simétrica. Por su parte, la <em>curtosis</em> (<strong>-1.25</strong>) indica una distribución más plana que la normal, es decir, una distribución platicúrtica.</p>
+<p><strong>BMI (Índice de Masa Corporal):</strong><br />
+La media (<strong>30.66</strong>) y la mediana (<strong>30.40</strong>) presentan valores consistentes, lo que indica que, en promedio, la población se encuentra en el rango de <strong>sobrepeso</strong>. La desviación estándar (<strong>6.10</strong>) señala una variabilidad moderada en torno a la media.  El rango de valores va desde <strong>15.96</strong> hasta <strong>53.13</strong>, lo que abarca desde casos de <strong>bajo peso</strong> hasta situaciones de <strong>obesidad mórbida</strong>. En cuanto a la asimetría (<strong>0.28</strong>), se observa un ligero sesgo hacia valores más altos. Finalmente, la curtosis (<strong>-0.05</strong>) revela una distribución casi normal.</p>
+<p><strong>Children (Número de hijos):</strong><br />
+La media (<strong>1.09</strong>) y la mediana (<strong>1.00</strong>) indican que la mayoría de las personas tiene entre <strong>0 y 2 hijos</strong>. La desviación estándar (<strong>1.21</strong>) refleja una variabilidad relativamente baja en torno a la media. El rango se extiende de <strong>0</strong> a <strong>5 hijos</strong>, lo que va desde individuos sin hijos hasta familias numerosas. En cuanto a la asimetría (<strong>0.94</strong>), se observa una distribución con cola hacia la derecha, lo que refleja que la mayor proporción de personas tiene pocos hijos. Finalmente, la curtosis (<strong>0.20</strong>) sugiere una ligera concentración de valores alrededor de la media.</p>
+<p><strong>Charges (Cargos/Costos de seguro):</strong><br />
+La media (<strong><span class="math notranslate nohighlight">\(13,270**) y la mediana (**\)</span>9,382</strong>) muestran una gran diferencia, lo que evidencia una distribución altamente asimétrica. La desviación estándar (<strong><span class="math notranslate nohighlight">\(12,110**) refleja una alta variabilidad en los costos de los seguros.  
+El rango de valores va desde **\)</span>1,122</strong> hasta <strong>$63,770</strong>, lo que representa un espectro muy amplio de gastos en seguros. En cuanto a la asimetría (<strong>1.52</strong>), se observa un fuerte sesgo hacia la derecha, lo que significa que la mayoría de las personas presenta costos relativamente bajos, mientras que unos pocos individuos registran costos muy elevados. Finalmente, la curtosis (<strong>1.61</strong>) indica una distribución leptocúrtica, es decir, con un pico más pronunciado que el de una distribución normal.</p>
+</section>
+<section id="resumen-variables-categoricas">
+<h3><strong>3.2. Resumen Variables Categoricas:</strong><a class="headerlink" href="#resumen-variables-categoricas" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span> <span class="o">=</span> <span class="n">resumen_categorica</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;sex&#39;</span><span class="p">)</span>
+<span class="n">resumen_styled</span><span class="p">,</span> <span class="n">frecuencias_styled</span> <span class="o">=</span> <span class="n">mostrar_tablas</span><span class="p">(</span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span><span class="p">,</span> <span class="s1">&#39;sex&#39;</span><span class="p">)</span>
+    
+<span class="c1"># Mostrar</span>
+<span class="n">display</span><span class="p">(</span><span class="n">resumen_styled</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">frecuencias_styled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+#T_7741c caption {
+  font-size: 16pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_7741c thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_7741c td {
+  text-align: center;
+}
+</style>
+<table id="T_7741c">
+  <caption>Resumen de Variable: sex</caption>
+  <thead>
+    <tr>
+      <th id="T_7741c_level0_col0" class="col_heading level0 col0" >Estadístico</th>
+      <th id="T_7741c_level0_col1" class="col_heading level0 col1" >Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_7741c_row0_col0" class="data row0 col0" >N</td>
+      <td id="T_7741c_row0_col1" class="data row0 col1" >1338</td>
+    </tr>
+    <tr>
+      <td id="T_7741c_row1_col0" class="data row1 col0" >Nulos</td>
+      <td id="T_7741c_row1_col1" class="data row1 col1" >0</td>
+    </tr>
+    <tr>
+      <td id="T_7741c_row2_col0" class="data row2 col0" >Moda</td>
+      <td id="T_7741c_row2_col1" class="data row2 col1" >male</td>
+    </tr>
+    <tr>
+      <td id="T_7741c_row3_col0" class="data row3 col0" >Frecuencia Moda</td>
+      <td id="T_7741c_row3_col1" class="data row3 col1" >676</td>
+    </tr>
+    <tr>
+      <td id="T_7741c_row4_col0" class="data row4 col0" >Categorías Únicas</td>
+      <td id="T_7741c_row4_col1" class="data row4 col1" >2</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output text_html"><style type="text/css">
+#T_8a1ba caption {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_8a1ba thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_8a1ba td {
+  text-align: center;
+}
+</style>
+<table id="T_8a1ba">
+  <caption>Distribución de Frecuencias</caption>
+  <thead>
+    <tr>
+      <th id="T_8a1ba_level0_col0" class="col_heading level0 col0" >Categoría</th>
+      <th id="T_8a1ba_level0_col1" class="col_heading level0 col1" >Frecuencia Absoluta</th>
+      <th id="T_8a1ba_level0_col2" class="col_heading level0 col2" >Frecuencia Relativa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_8a1ba_row0_col0" class="data row0 col0" >male</td>
+      <td id="T_8a1ba_row0_col1" class="data row0 col1" >676</td>
+      <td id="T_8a1ba_row0_col2" class="data row0 col2" >50.52%</td>
+    </tr>
+    <tr>
+      <td id="T_8a1ba_row1_col0" class="data row1 col0" >female</td>
+      <td id="T_8a1ba_row1_col1" class="data row1 col1" >662</td>
+      <td id="T_8a1ba_row1_col2" class="data row1 col2" >49.48%</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p><strong>Sex (Sexo):</strong></p>
+<p>Encontramos que con un total de <strong>1338</strong> registros y sin valores nulos. Se identifican únicamente dos categorías: <em><strong>male</strong></em> y <em><strong>female</strong></em>, con una distribución muy equilibrada. La moda es male, con 676 observaciones (<strong>50.52%</strong>), seguida muy de cerca por female con <strong>662</strong> observaciones (<strong>49.48%</strong>). Esto indica que la representación entre hombres y mujeres en la base de datos es prácticamente equitativa, sin una predominancia significativa de alguno de los grupos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span> <span class="o">=</span> <span class="n">resumen_categorica</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;smoker&#39;</span><span class="p">)</span>
+<span class="n">resumen_styled</span><span class="p">,</span> <span class="n">frecuencias_styled</span> <span class="o">=</span> <span class="n">mostrar_tablas</span><span class="p">(</span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span><span class="p">,</span> <span class="s1">&#39;smoker&#39;</span><span class="p">)</span>
+    
+<span class="c1"># Mostrar</span>
+<span class="n">display</span><span class="p">(</span><span class="n">resumen_styled</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">frecuencias_styled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+#T_3722a caption {
+  font-size: 16pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_3722a thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_3722a td {
+  text-align: center;
+}
+</style>
+<table id="T_3722a">
+  <caption>Resumen de Variable: smoker</caption>
+  <thead>
+    <tr>
+      <th id="T_3722a_level0_col0" class="col_heading level0 col0" >Estadístico</th>
+      <th id="T_3722a_level0_col1" class="col_heading level0 col1" >Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_3722a_row0_col0" class="data row0 col0" >N</td>
+      <td id="T_3722a_row0_col1" class="data row0 col1" >1338</td>
+    </tr>
+    <tr>
+      <td id="T_3722a_row1_col0" class="data row1 col0" >Nulos</td>
+      <td id="T_3722a_row1_col1" class="data row1 col1" >0</td>
+    </tr>
+    <tr>
+      <td id="T_3722a_row2_col0" class="data row2 col0" >Moda</td>
+      <td id="T_3722a_row2_col1" class="data row2 col1" >no</td>
+    </tr>
+    <tr>
+      <td id="T_3722a_row3_col0" class="data row3 col0" >Frecuencia Moda</td>
+      <td id="T_3722a_row3_col1" class="data row3 col1" >1064</td>
+    </tr>
+    <tr>
+      <td id="T_3722a_row4_col0" class="data row4 col0" >Categorías Únicas</td>
+      <td id="T_3722a_row4_col1" class="data row4 col1" >2</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output text_html"><style type="text/css">
+#T_bdd5f caption {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_bdd5f thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_bdd5f td {
+  text-align: center;
+}
+</style>
+<table id="T_bdd5f">
+  <caption>Distribución de Frecuencias</caption>
+  <thead>
+    <tr>
+      <th id="T_bdd5f_level0_col0" class="col_heading level0 col0" >Categoría</th>
+      <th id="T_bdd5f_level0_col1" class="col_heading level0 col1" >Frecuencia Absoluta</th>
+      <th id="T_bdd5f_level0_col2" class="col_heading level0 col2" >Frecuencia Relativa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_bdd5f_row0_col0" class="data row0 col0" >no</td>
+      <td id="T_bdd5f_row0_col1" class="data row0 col1" >1064</td>
+      <td id="T_bdd5f_row0_col2" class="data row0 col2" >79.52%</td>
+    </tr>
+    <tr>
+      <td id="T_bdd5f_row1_col0" class="data row1 col0" >yes</td>
+      <td id="T_bdd5f_row1_col1" class="data row1 col1" >274</td>
+      <td id="T_bdd5f_row1_col2" class="data row1 col2" >20.48%</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p><strong>Smoker (¿Fumador?):</strong></p>
+<p>El conjunto de datos tiene <strong>1338 observaciones</strong>, sin valores nulos, lo cual garantiza que la variable está completa. La categoría más frecuente es <strong>“no”</strong> (personas no fumadoras), con una frecuencia absoluta de <strong>1064 casos</strong>, lo que representa aproximadamente el <strong>79.52%</strong> del total. Por otro lado, la categoría <strong>“yes”</strong> (personas fumadoras) aparece en <strong>274 casos</strong>, equivalente al <strong>20.48%</strong>. Esto muestra que la mayoría de las personas en el conjunto de datos <strong>no son fumadoras</strong>, mientras que una proporción menor, aunque significativa, <strong>sí lo son</strong>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span> <span class="o">=</span> <span class="n">resumen_categorica</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">)</span>
+<span class="n">resumen_styled</span><span class="p">,</span> <span class="n">frecuencias_styled</span> <span class="o">=</span> <span class="n">mostrar_tablas</span><span class="p">(</span><span class="n">tabla_frec</span><span class="p">,</span> <span class="n">tabla_res</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">)</span>
+    
+<span class="c1"># Mostrar</span>
+<span class="n">display</span><span class="p">(</span><span class="n">resumen_styled</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">frecuencias_styled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+#T_da0dd caption {
+  font-size: 16pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_da0dd thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_da0dd td {
+  text-align: center;
+}
+</style>
+<table id="T_da0dd">
+  <caption>Resumen de Variable: region</caption>
+  <thead>
+    <tr>
+      <th id="T_da0dd_level0_col0" class="col_heading level0 col0" >Estadístico</th>
+      <th id="T_da0dd_level0_col1" class="col_heading level0 col1" >Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_da0dd_row0_col0" class="data row0 col0" >N</td>
+      <td id="T_da0dd_row0_col1" class="data row0 col1" >1338</td>
+    </tr>
+    <tr>
+      <td id="T_da0dd_row1_col0" class="data row1 col0" >Nulos</td>
+      <td id="T_da0dd_row1_col1" class="data row1 col1" >0</td>
+    </tr>
+    <tr>
+      <td id="T_da0dd_row2_col0" class="data row2 col0" >Moda</td>
+      <td id="T_da0dd_row2_col1" class="data row2 col1" >southeast</td>
+    </tr>
+    <tr>
+      <td id="T_da0dd_row3_col0" class="data row3 col0" >Frecuencia Moda</td>
+      <td id="T_da0dd_row3_col1" class="data row3 col1" >364</td>
+    </tr>
+    <tr>
+      <td id="T_da0dd_row4_col0" class="data row4 col0" >Categorías Únicas</td>
+      <td id="T_da0dd_row4_col1" class="data row4 col1" >4</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output text_html"><style type="text/css">
+#T_b4849 caption {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#T_b4849 thead th {
+  background-color: #0f5877;
+  font-weight: bold;
+  text-align: center;
+}
+#T_b4849 td {
+  text-align: center;
+}
+</style>
+<table id="T_b4849">
+  <caption>Distribución de Frecuencias</caption>
+  <thead>
+    <tr>
+      <th id="T_b4849_level0_col0" class="col_heading level0 col0" >Categoría</th>
+      <th id="T_b4849_level0_col1" class="col_heading level0 col1" >Frecuencia Absoluta</th>
+      <th id="T_b4849_level0_col2" class="col_heading level0 col2" >Frecuencia Relativa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_b4849_row0_col0" class="data row0 col0" >southeast</td>
+      <td id="T_b4849_row0_col1" class="data row0 col1" >364</td>
+      <td id="T_b4849_row0_col2" class="data row0 col2" >27.20%</td>
+    </tr>
+    <tr>
+      <td id="T_b4849_row1_col0" class="data row1 col0" >southwest</td>
+      <td id="T_b4849_row1_col1" class="data row1 col1" >325</td>
+      <td id="T_b4849_row1_col2" class="data row1 col2" >24.29%</td>
+    </tr>
+    <tr>
+      <td id="T_b4849_row2_col0" class="data row2 col0" >northwest</td>
+      <td id="T_b4849_row2_col1" class="data row2 col1" >325</td>
+      <td id="T_b4849_row2_col2" class="data row2 col2" >24.29%</td>
+    </tr>
+    <tr>
+      <td id="T_b4849_row3_col0" class="data row3 col0" >northeast</td>
+      <td id="T_b4849_row3_col1" class="data row3 col1" >324</td>
+      <td id="T_b4849_row3_col2" class="data row3 col2" >24.22%</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p><strong>Region:</strong></p>
+<p>El conjunto de datos cuenta con <strong>1338 observaciones</strong>, sin valores nulos, lo que asegura que la información está completa. La categoría más frecuente es <strong>“southeast”</strong>, con <strong>364 casos</strong> (<strong>27.20%</strong>). Le siguen <strong>“southwest”</strong> con <strong>325 casos</strong> (<strong>24.29%</strong>), <strong>“northwest”</strong> también con <strong>325 casos</strong> (<strong>24.29%</strong>), y finalmente <strong>“northeast”</strong> con <strong>324 casos</strong> (<strong>24.22%</strong>). Se observa, por lo tanto, que la distribución de individuos entre las cuatro regiones es bastante equilibrada, con una ligera predominancia de la región <strong>southeast</strong>.</p>
+</section>
+<section id="pruebas-de-normalidad">
+<h3><strong>3.3. Pruebas de Normalidad:</strong><a class="headerlink" href="#pruebas-de-normalidad" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stat</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;age&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Shapiro-Wilk: p-value = </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shapiro-Wilk: p-value = 5.69204692845418e-22
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un nivel de significancia de 0.05 y un p-valor muy pequeño, se rechaza la hipótesis nula, por lo que hay evidencia estadísticamente significativa para afirmar que la distribución de <code class="docutils literal notranslate"><span class="pre">Age</span></code> no es normal.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stat</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;bmi&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Shapiro-Wilk: p-value = </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shapiro-Wilk: p-value = 2.6046836879834408e-05
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un nivel de significancia de 0.05 y un p-valor muy pequeño, se rechaza la hipótesis nula, por lo que hay evidencia estadísticamente significativa para afirmar que la distribución de <code class="docutils literal notranslate"><span class="pre">bmi</span></code> no es normal.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stat</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;charges&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Shapiro-Wilk: p-value = </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shapiro-Wilk: p-value = 1.1505226334932036e-36
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un nivel de significancia de 0.05 y un p-valor muy pequeño, se rechaza la hipótesis nula, por lo que hay evidencia estadísticamente significativa para afirmar que la distribución de <code class="docutils literal notranslate"><span class="pre">charges</span></code> no es normal.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stat</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;children&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Shapiro-Wilk: p-value = </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shapiro-Wilk: p-value = 5.066436570900864e-36
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un nivel de significancia de 0.05 y un p-valor muy pequeño, se rechaza la hipótesis nula, por lo que hay evidencia estadísticamente significativa para afirmar que la distribución de <code class="docutils literal notranslate"><span class="pre">children</span></code> no es normal.</p>
+</section>
+<section id="histogramas">
+<h3><strong>3.4. Histogramas:</strong><a class="headerlink" href="#histogramas" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Versión alternativa con seaborn (más estética)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;age&#39;</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#ebb448&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Distribución de Edad (Age) con KDE&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Edad&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frecuencia&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Media: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Mediana: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/09f14bc462d3986d8f8ba268ed93040c70c82e213551acc49655387c0c4153c9.png" src="_images/09f14bc462d3986d8f8ba268ed93040c70c82e213551acc49655387c0c4153c9.png" />
+</div>
+</div>
+<p>La gráfica refleja fielmente los resultados obtenidos en la descripción estadística. La media (39.21) y la mediana (39.00) están muy cerca, lo cual indica que la distribución de edades es simétrica, algo claramente observable en la alineación de las líneas roja (media) y verde (mediana) en la gráfica. La desviación estándar (14.05) muestra una variabilidad moderada en las edades, lo que es evidente en la dispersión de las barras del histograma y la suavidad de la curva KDE. La asimetría de 0.06 es baja, sugiriendo una distribución casi simétrica, lo que también se refleja en la forma equilibrada del histograma y la curva KDE, sin inclinaciones notables hacia la izquierda o la derecha. Finalmente, la curtosis de -1.25 indica una distribución platicúrtica (más plana que la normal), lo cual es visible en la suavidad de la curva KDE y la falta de picos pronunciados en el histograma. En conjunto, estos indicadores estadísticos y su representación gráfica muestran una distribución de edades moderadamente dispersa, casi simétrica y más plana que la normal.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Versión alternativa con seaborn (más estética)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#84d521&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Distribución de Cargos Anuales con KDE&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Cargo($)&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frecuencia&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Media: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;charges&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Mediana: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;charges&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/9a66dd81cab732a8fe327e1df5f12891347b6542167ecf034781f412cd69bf39.png" src="_images/9a66dd81cab732a8fe327e1df5f12891347b6542167ecf034781f412cd69bf39.png" />
+</div>
+</div>
+<p>La gráfica muestra una clara diferencia entre la <strong>media</strong> ($13,270) y la <strong>mediana</strong> ($9,382), lo que evidencia una distribución altamente <strong>asimétrica</strong>. Esto es observable tanto en la gráfica como en el resumen numérico, donde se tenía una <strong>asimetría</strong> de <strong>1.52</strong>, lo que revela un fuerte <strong>sesgo hacia la derecha</strong>. La <strong>desviación estándar</strong> de $12,110 sugiere una <strong>alta variabilidad</strong> en los costos de los seguros, lo cual es visible en la dispersión de las barras del histograma y la suave caída de la curva KDE. El <strong>rango de valores</strong> (desde $1,122 hasta $63,770) abarca un espectro amplio de gastos, con una concentración en los valores bajos, mientras que pocos casos se extienden hacia los valores más altos. Finalmente, la <strong>curtosis</strong> obtenida en el resumen numérico de <strong>1.61</strong> indica una distribución <strong>leptocúrtica</strong>, lo que se refleja en el pico pronunciado del histograma y la curva KDE, que es más alto y estrecho que el de una distribución normal. Todo esto confirma que la distribución de los cargos anuales es altamente sesgada hacia la derecha y presenta una alta variabilidad, con presencia de valores extremos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Versión alternativa con seaborn (más estética)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;bmi&#39;</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#ee4fa9&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Distribución de indice de masa corporal con KDE&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;bmi&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frecuencia&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;bmi&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Media: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;bmi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;bmi&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> 
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Mediana: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;bmi&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> años&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/47bf4aef0059b271b1d8200ebabea28349a4e498b7f69bb3fe54feaeef30a9b1.png" src="_images/47bf4aef0059b271b1d8200ebabea28349a4e498b7f69bb3fe54feaeef30a9b1.png" />
+</div>
+</div>
+<p>La gráfica muestra una clara diferencia entre la <strong>media</strong> (<strong>30.66</strong>) y la <strong>mediana</strong> (<strong>30.40</strong>), lo que sugiere una ligera <strong>asimetría</strong> en la distribución. Esta diferencia es pequeña, lo que indica una distribución relativamente equilibrada, sin un sesgo pronunciado hacia la derecha o izquierda. Sin embargo, el valor de la <strong>asimetría</strong> de <strong>0.28</strong> refleja un leve <strong>sesgo hacia los valores más altos</strong> de BMI. La <strong>desviación estándar</strong> de <strong>6.10</strong> indica una <strong>variabilidad moderada</strong> en los valores de BMI, lo cual es visible en la dispersión de los valores en el histograma y la suave caída de la curva KDE. El <strong>rango de valores</strong> va desde <strong>15.96</strong> hasta <strong>53.13</strong>, cubriendo un espectro desde <strong>bajo peso</strong> hasta <strong>obesidad mórbida</strong>, con una concentración más alta en el rango de <strong>sobrepeso</strong>. Finalmente, la <strong>curtosis</strong> de <strong>-0.05</strong> sugiere que la distribución es <strong>casi normal</strong>, con una ligera aplanada en comparación con una distribución perfectamente normal, lo que se refleja en el histograma y la curva KDE, que tienen un pico moderado. Todo esto indica que la distribución de los BMI es bastante simétrica, con una leve tendencia hacia valores más altos, y una variabilidad moderada sin valores extremos significativos.</p>
+</section>
+<section id="boxplots">
+<h3><strong>3.5. Boxplots:</strong><a class="headerlink" href="#boxplots" title="Link to this heading">#</a></h3>
+<section id="boxplots-cruzados">
+<h4><strong>3.5.1 Boxplots Cruzados:</strong><a class="headerlink" href="#boxplots-cruzados" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configurar el estilo</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># Boxplot 1: Charges por Sex</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;sex&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">palette</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;#0f5877&#39;</span><span class="p">,</span> <span class="s1">&#39;#6aabd2&#39;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Charges por Sexo&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Sexo&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Charges&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># Añadir estadísticas en el gráfico</span>
+<span class="n">medians_sex</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;sex&#39;</span><span class="p">)[</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">median</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">medians_sex</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Med: $</span><span class="si">{</span><span class="n">median</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> 
+                <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">&#39;bottom&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Boxplot 2: Charges por Smoker</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;smoker&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">palette</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;#0f5877&#39;</span><span class="p">,</span> <span class="s1">&#39;#ff6b6b&#39;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Charges por Fumador&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Fumador&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Charges&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># Añadir estadísticas en el gráfico</span>
+<span class="n">medians_smoker</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;smoker&#39;</span><span class="p">)[</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">median</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">medians_smoker</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Med: $</span><span class="si">{</span><span class="n">median</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> 
+                <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">&#39;bottom&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Boxplot 3: Charges por Region</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">palette</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;#83ff7e&quot;</span><span class="p">,</span> <span class="s2">&quot;#7dcdff&quot;</span><span class="p">,</span> <span class="s2">&quot;#80d9ed&quot;</span><span class="p">,</span> <span class="s2">&quot;#77fefb&quot;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Charges por Región&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Región&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Charges&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># Añadir estadísticas en el gráfico</span>
+<span class="n">medians_region</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;region&#39;</span><span class="p">)[</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">median</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">medians_region</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Med: $</span><span class="si">{</span><span class="n">median</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> 
+                <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">&#39;bottom&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Ajustar layout</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\Usuario\AppData\Local\Temp\ipykernel_17184\2011120298.py:6: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.boxplot(data=df, x=&#39;sex&#39;, y=&#39;charges&#39;, ax=axes[0], palette=[&#39;#0f5877&#39;, &#39;#6aabd2&#39;])
+C:\Users\Usuario\AppData\Local\Temp\ipykernel_17184\2011120298.py:19: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.boxplot(data=df, x=&#39;smoker&#39;, y=&#39;charges&#39;, ax=axes[1], palette=[&#39;#0f5877&#39;, &#39;#ff6b6b&#39;])
+C:\Users\Usuario\AppData\Local\Temp\ipykernel_17184\2011120298.py:32: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.boxplot(data=df, x=&#39;region&#39;, y=&#39;charges&#39;, ax=axes[2], palette=[&quot;#83ff7e&quot;, &quot;#7dcdff&quot;, &quot;#80d9ed&quot;, &quot;#77fefb&quot;])
+</pre></div>
+</div>
+<img alt="_images/468e40eb58b62c084b3a6f66ab9e61e23945cbb68a1f7c85dde2cdeeaff7b765.png" src="_images/468e40eb58b62c084b3a6f66ab9e61e23945cbb68a1f7c85dde2cdeeaff7b765.png" />
+</div>
+</div>
+<p><strong>Charges por Sexo:</strong> La gráfica muestra que los cargos para las mujeres tienen una mediana de <span class="math notranslate nohighlight">\(9,413 y para los hombres una mediana de \)</span>9,370, lo que indica que los cargos entre ambos géneros son bastante similares. Sin embargo, el rango intercuartílico es ligeramente más amplio para las mujeres, lo que sugiere una mayor dispersión en los valores. Ambos grupos presentan valores atípicos hacia los valores más altos, lo que indica que hay casos con cargos significativamente más elevados, pero no existe una diferencia considerable entre los géneros en términos de distribución de los cargos.</p>
+<p><strong>Charges por Fumador:</strong> Los fumadores presentan una mediana de <span class="math notranslate nohighlight">\(4,456, significativamente más baja que la mediana de \)</span>7,345 de los no fumadores, lo que indica que los no fumadores tienden a tener cargos más altos en promedio. Los fumadores tienen una distribución más concentrada y un rango intercuartílico más estrecho, mientras que los no fumadores presentan una mayor dispersión, especialmente en los valores más altos, lo que sugiere que algunos casos de no fumadores tienen cargos extraordinariamente elevados. Ambos grupos muestran valores atípicos hacia los extremos superiores, pero los no fumadores tienen una mayor tendencia hacia cargos más altos.</p>
+<p><strong>Charges por Región:</strong> En cuanto a las regiones, la región suroeste muestra la mediana más alta de <span class="math notranslate nohighlight">\(10,058, seguida por la región sureste con \)</span>8,966 y las regiones noroeste (<span class="math notranslate nohighlight">\(9,294) y noreste (\)</span>8,799) con medianas más cercanas entre sí. La región suroeste presenta una mayor variabilidad en los cargos, lo que indica que los valores están más dispersos, mientras que las otras regiones tienen una distribución más concentrada. A pesar de que todas las regiones presentan valores atípicos, la suroeste es la que destaca por tener una mayor cantidad de cargos elevados.</p>
+</section>
+<section id="boxplots-individuales">
+<h4><strong>3.5.2. Boxplots Individuales:</strong><a class="headerlink" href="#boxplots-individuales" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">numeric_columns</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="c1"># Versión con seaborn (más compacta)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">):</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;#0f5877&#39;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Boxplot de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Valores&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    
+    <span class="c1"># Añadir valores importantes</span>
+    <span class="n">median</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">median</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;Med: </span><span class="si">{</span><span class="n">median</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> 
+                <span class="n">transform</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_yaxis_transform</span><span class="p">(),</span> 
+                <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/046589695408cdf1c880800f9467e75858a68ba6681fd4955840ac2ef925aec7.png" src="_images/046589695408cdf1c880800f9467e75858a68ba6681fd4955840ac2ef925aec7.png" />
+</div>
+</div>
+<p><strong>Boxplot Age:</strong>
+El boxplot de la edad muestra una mediana de 39 años, lo que sugiere que la mayoría de los individuos en el conjunto de datos tienen una edad cercana a los 39 años. El rango intercuartílico (IQR) es relativamente estrecho, lo que indica que la mayor parte de los datos están concentrados alrededor de este valor.</p>
+<p><strong>Boxplot BMI:</strong>
+El boxplot del BMI revela una mediana de 30.40, lo que coloca a la mayoría de los individuos en la categoría de sobrepeso. El rango intercuartílico es relativamente amplio, lo que indica una dispersión moderada en los valores de BMI. Se observan valores atípicos en los rangos superiores, lo que sugiere que hay algunos individuos con un BMI considerablemente más alto, lo que podría indicar obesidad.</p>
+<p><strong>Boxplot Childrens:</strong>
+El boxplot de children muestra que la mayoría de los individuos tienen 1 hijo como mediana. El rango intercuartílico es estrecho, lo que indica que la mayoría de las personas tienen entre 0 y 2 hijos, con una ligera concentración en los valores bajos (0 y 1 hijo). No se observan valores atípicos, lo que sugiere que no hay casos extremos en cuanto al número de hijos.</p>
+<p><strong>Boxplot Charges:</strong>
+El boxplot de los cargos muestra una mediana de $9,392.03, lo que indica que la mayoría de los individuos tienen cargos cercanos a este valor. El rango intercuartílico es relativamente amplio, lo que señala una alta variabilidad en los cargos. Se observan varios valores atípicos en la parte superior, lo que indica que existen individuos con cargos significativamente más altos que la mayoría. Estos valores extremos podrían estar relacionados con factores como condiciones de salud graves o servicios médicos más costosos.</p>
+</section>
+</section>
+<section id="correlacion">
+<h3><strong>3.6. Correlación:</strong><a class="headerlink" href="#correlacion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_palette</span><span class="p">(</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+
+<span class="c1"># Preparar los datos - codificar variables categóricas para correlación</span>
+<span class="n">df_corr</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Codificar variables categóricas</span>
+<span class="n">cat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;sex&#39;</span><span class="p">,</span> <span class="s1">&#39;smoker&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cat_cols</span><span class="p">:</span>
+    <span class="n">df_corr</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_corr</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">cat</span><span class="o">.</span><span class="n">codes</span>
+
+<span class="c1"># Calcular matriz de correlación</span>
+<span class="n">correlation_matrix</span> <span class="o">=</span> <span class="n">df_corr</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 2. HEATMAP AVANZADO CON SIGNIFICANCIA ESTADÍSTICA</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+
+<span class="c1"># Calcular valores p para las correlaciones</span>
+<span class="n">p_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="o">.</span><span class="n">columns</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="o">.</span><span class="n">columns</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
+            <span class="n">corr</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">df_corr</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">df_corr</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="n">j</span><span class="p">])</span>
+            <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_value</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># Crear anotaciones con asteriscos para significancia</span>
+<span class="n">annot_matrix</span> <span class="o">=</span> <span class="n">correlation_matrix</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="o">.</span><span class="n">columns</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="o">.</span><span class="n">columns</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.001</span><span class="p">:</span>
+                <span class="n">annot_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="s1">&#39;***&#39;</span>
+            <span class="k">elif</span> <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">:</span>
+                <span class="n">annot_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="s1">&#39;**&#39;</span>
+            <span class="k">elif</span> <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">:</span>
+                <span class="n">annot_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="s1">&#39;*&#39;</span>
+
+<span class="n">heatmap</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="p">,</span> 
+                     <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span>
+                     <span class="n">annot</span><span class="o">=</span><span class="n">annot_matrix</span><span class="p">,</span> 
+                     <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+                     <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> 
+                     <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                     <span class="n">square</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> 
+                     <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                     <span class="n">cbar_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;shrink&quot;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Coeficiente de Correlación&quot;</span><span class="p">},</span>
+                     <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="s1">&#39;bold&#39;</span><span class="p">})</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Mapa de Correlación con Significancia Estadística</span><span class="se">\n</span><span class="s1">*** p &lt; 0.001, ** p &lt; 0.01, * p &lt; 0.05&#39;</span><span class="p">,</span> 
+          <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;right&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">yticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">30</span><span class="p">],</span> <span class="n">line</span> <span class="mi">27</span>
+<span class="g g-Whitespace">     </span><span class="mi">23</span>             <span class="k">elif</span> <span class="n">p_matrix</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">:</span>
+<span class="g g-Whitespace">     </span><span class="mi">24</span>                 <span class="n">annot_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="s1">&#39;*&#39;</span>
+<span class="g g-Whitespace">     </span><span class="mi">26</span> <span class="n">heatmap</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">correlation_matrix</span><span class="p">,</span> 
+<span class="ne">---&gt; </span><span class="mi">27</span>                      <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span>
+<span class="g g-Whitespace">     </span><span class="mi">28</span>                      <span class="n">annot</span><span class="o">=</span><span class="n">annot_matrix</span><span class="p">,</span> 
+<span class="g g-Whitespace">     </span><span class="mi">29</span>                      <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="g g-Whitespace">     </span><span class="mi">30</span>                      <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> 
+<span class="g g-Whitespace">     </span><span class="mi">31</span>                      <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="g g-Whitespace">     </span><span class="mi">32</span>                      <span class="n">square</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> 
+<span class="g g-Whitespace">     </span><span class="mi">33</span>                      <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="g g-Whitespace">     </span><span class="mi">34</span>                      <span class="n">cbar_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;shrink&quot;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Coeficiente de Correlación&quot;</span><span class="p">},</span>
+<span class="g g-Whitespace">     </span><span class="mi">35</span>                      <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="s1">&#39;bold&#39;</span><span class="p">})</span>
+<span class="g g-Whitespace">     </span><span class="mi">37</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Mapa de Correlación con Significancia Estadística</span><span class="se">\n</span><span class="s1">*** p &lt; 0.001, ** p &lt; 0.01, * p &lt; 0.05&#39;</span><span class="p">,</span> 
+<span class="g g-Whitespace">     </span><span class="mi">38</span>           <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="g g-Whitespace">     </span><span class="mi">39</span> <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;right&#39;</span><span class="p">)</span>
+
+<span class="ne">NameError</span>: name &#39;mask&#39; is not defined
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1400x1200 with 0 Axes&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Se observa que la edad tiene una correlación moderada y significativa con los cargos (coeficiente de 0.33, p &lt; 0.001), lo que indica que los cargos tienden a aumentar con la edad. El índice de masa corporal (BMI) también está positivamente correlacionado con los cargos (coeficiente de 0.22, p &lt; 0.001), sugiriendo que las personas con mayor BMI tienen cargos más altos, probablemente debido a mayores riesgos de salud. La correlación entre fumador y cargos es muy fuerte (coeficiente de 0.79, p &lt; 0.001), lo que indica que los fumadores enfrentan costos significativamente más altos que los no fumadores. En cambio, la región tiene una correlación casi nula con los cargos (coeficiente de -0.01, p = 0.87), lo que sugiere que la ubicación geográfica no tiene un impacto significativo en los cargos. Además, la edad está moderadamente correlacionada con el BMI (coeficiente de 0.11, p &lt; 0.001), lo que indica que las personas mayores tienden a tener un BMI ligeramente más alto, mientras que la relación entre BMI y fumador es moderada (coeficiente de 0.08, p &lt; 0.01), indicando que los fumadores tienden a tener un BMI ligeramente más alto. En resumen, los factores más influyentes en los cargos son el hábito de fumar, seguido de la edad y el BMI, mientras que la región geográfica y el número de hijos tienen una influencia mucho menor en los costos.</p>
+</section>
+<section id="scarletplot">
+<h3><strong>3.7. ScarletPlot:</strong><a class="headerlink" href="#scarletplot" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Versión alternativa con seaborn (más elegante)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="c1"># Subplot 1: BMI vs Charges con smoker</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;bmi&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;smoker&#39;</span><span class="p">,</span> 
+                <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;yes&#39;</span><span class="p">:</span> <span class="s1">&#39;#ff6b6b&#39;</span><span class="p">,</span> <span class="s1">&#39;no&#39;</span><span class="p">:</span> <span class="s1">&#39;#0f5877&#39;</span><span class="p">},</span> 
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;BMI vs Charges (Color por Fumador)&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;BMI&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Charges&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">&#39;Fumador&#39;</span><span class="p">)</span>
+
+<span class="c1"># Subplot 2: Age vs Charges</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;age&#39;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;charges&#39;</span><span class="p">,</span> 
+                <span class="n">palette</span><span class="o">=</span><span class="s1">&#39;plasma&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Age vs Charges&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Age&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Charges&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/e8f67d2af00bde70898a19c65629f8e88f099a99194bcf903f9548c29fd3381b.png" src="_images/e8f67d2af00bde70898a19c65629f8e88f099a99194bcf903f9548c29fd3381b.png" />
+</div>
+</div>
+<p><strong>BMI vs Charges (Color por Fumador):</strong> En esta gráfica de dispersión, se observa una clara diferencia en los cargos según el índice de masa corporal (BMI) y el estado de fumador. Los puntos correspondientes a los fumadores (en color rojo) tienden a tener cargos más altos a medida que su BMI aumenta, especialmente en los rangos de BMI más altos, lo que indica que los fumadores con mayor índice de masa corporal presentan mayores costos. Por otro lado, los puntos correspondientes a los no fumadores (en color azul) se agrupan en un rango más bajo de cargos, con una dispersión más concentrada en valores más bajos de BMI. Esta gráfica sugiere que tanto el BMI como el hábito de fumar tienen un impacto significativo en los cargos, con los fumadores siendo más propensos a tener cargos más elevados.</p>
+<p><strong>Age vs Charges:</strong> En el gráfico de dispersión entre edad y cargos, se observa que los cargos tienden a aumentar a medida que la edad avanza, especialmente en las edades más altas. Los puntos se agrupan en diferentes tonos de color, desde un morado más oscuro (para edades más jóvenes) hasta un amarillo claro (para edades más altas), lo que resalta que las personas de mayor edad tienden a enfrentar cargos más altos. Aunque hay algunos valores más bajos en edades mayores, la tendencia general es que a medida que la edad incrementa, los cargos también lo hacen, lo que sugiere que los costos aumentan con la edad, posiblemente debido a mayores riesgos de salud asociados con la edad.</p>
+</section>
+</section>
+<section id="contrastacion-de-hipotesis">
+<h2><strong>4. Contrastación de Hipótesis:</strong><a class="headerlink" href="#contrastacion-de-hipotesis" title="Link to this heading">#</a></h2>
+<section id="existen-diferencias-significativas-en-los-cargos-segun-habito-de-fumar">
+<h3><strong>4.1. ¿Existen diferencias significativas en los cargos según hábito de fumar?</strong><a class="headerlink" href="#existen-diferencias-significativas-en-los-cargos-segun-habito-de-fumar" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Separar los datos por fumadores y no fumadores</span>
+<span class="n">fumadores</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;smoker&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;yes&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span>
+<span class="n">no_fumadores</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;smoker&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;no&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span>
+
+<span class="c1"># Realizar el t-test para comparar las medias de ambos grupos</span>
+<span class="n">t_stat</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">fumadores</span><span class="p">,</span> <span class="n">no_fumadores</span><span class="p">)</span>
+
+<span class="c1"># Mostrar el resultado</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;T-statistic: </span><span class="si">{</span><span class="n">t_stat</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P-value: </span><span class="si">{</span><span class="n">p_value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Interpretar el p-value</span>
+<span class="k">if</span> <span class="n">p_value</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Existen diferencias significativas en los cargos entre fumadores y no fumadores.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No existen diferencias significativas en los cargos entre fumadores y no fumadores.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T-statistic: 46.66492117272371
+P-value: 8.271435842179102e-283
+Existen diferencias significativas en los cargos entre fumadores y no fumadores.
+</pre></div>
+</div>
+</div>
+</div>
+<p>El valor p de 8.27e-283 es prácticamente cero, esto proporciona evidencia estadísticamente significativa para rechazar la hipótesis nula y concluir que existen diferencias en los costos médicos entre estos dos grupos. La magnitud del estadístico t (46.66) sugiere un efecto muy grande, confirmando que el hábito de fumar está asociado con cargos médicos significativamente más altos, lo que tiene importantes implicaciones para las aseguradoras y políticas de salud.</p>
+</section>
+<section id="existen-diferencias-de-cargos-entre-regiones">
+<h3><strong>4.2. ¿Existen diferencias de cargos entre regiones?</strong><a class="headerlink" href="#existen-diferencias-de-cargos-entre-regiones" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">anova_result</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">f_oneway</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;region&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;southwest&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">],</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;region&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;southeast&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">],</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;region&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;northwest&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">],</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;region&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;northeast&#39;</span><span class="p">][</span><span class="s1">&#39;charges&#39;</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="c1"># Mostrar el resultado de ANOVA</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Estadístico F: </span><span class="si">{</span><span class="n">anova_result</span><span class="o">.</span><span class="n">statistic</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P-valor de ANOVA: </span><span class="si">{</span><span class="n">anova_result</span><span class="o">.</span><span class="n">pvalue</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Si ANOVA es significativa, realizar el test de Tukey</span>
+<span class="k">if</span> <span class="n">anova_result</span><span class="o">.</span><span class="n">pvalue</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">ANOVA muestra diferencias significativas. Realizando el test de Tukey...&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Realizar el test de Tukey</span>
+    <span class="n">tukey_result</span> <span class="o">=</span> <span class="n">pairwise_tukeyhsd</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;charges&#39;</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;region&#39;</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+
+    <span class="c1"># Mostrar el resumen del test de Tukey</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">tukey_result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">ANOVA no muestra diferencias significativas entre las regiones.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Estadístico F: 2.96962669358912
+P-valor de ANOVA: 0.0308933560705201
+
+ANOVA muestra diferencias significativas. Realizando el test de Tukey...
+       Multiple Comparison of Means - Tukey HSD, FWER=0.05       
+=================================================================
+  group1    group2   meandiff  p-adj    lower      upper   reject
+-----------------------------------------------------------------
+northeast northwest  -988.8091 0.7245 -3428.9343 1451.3161  False
+northeast southeast  1329.0269 0.4745 -1044.9417 3702.9955  False
+northeast southwest -1059.4471 0.6792 -3499.5723 1380.6781  False
+northwest southeast  2317.8361 0.0583   -54.1994 4689.8716  False
+northwest southwest    -70.638 0.9999 -2508.8826 2367.6066  False
+southeast southwest -2388.4741 0.0477 -4760.5096  -16.4386   True
+-----------------------------------------------------------------
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un nivel de significancia de 0.05 y un p-valor de 0.0308933560705201, se rechaza la hipotesis nula y se concluye que al menos una de las medias de las regiones es diferente de las demas.</p>
+<p><strong>Northeast vs Northwest:</strong> La diferencia en los cargos entre la región noreste y la noroeste es -988.81, pero el p-valor ajustado (p-adj) es 0.7245, lo que indica que no hay diferencias significativas en los cargos entre estas dos regiones.</p>
+<p><strong>Northeast vs Southeast:</strong> La diferencia en los cargos entre la región noreste y la sureste es 1,329.03, con un p-valor ajustado de 0.4745, lo que también sugiere que no hay diferencias significativas entre estas dos regiones.</p>
+<p><strong>Northeast vs Southwest:</strong> La diferencia entre la región noreste y la suroeste es -1,059.45, y el p-valor ajustado es 0.6792, lo que significa que no hay diferencias significativas en los cargos entre estas dos regiones.</p>
+<p><strong>Northwest vs Southeast:</strong> La diferencia en los cargos entre la región noroeste y la sureste es 2,317.84, con un p-valor ajustado de 0.0583, lo que indica que no es una diferencia significativa al nivel de significancia de 0.05.</p>
+<p><strong>Northwest vs Southwest:</strong> La diferencia entre la región noroeste y la suroeste es -70.64, con un p-valor ajustado de 0.9999, lo que indica que no hay diferencias significativas en los cargos entre estas dos regiones.</p>
+<p><strong>Southeast vs Southwest:</strong> La diferencia entre la región sureste y la suroeste es -2,388.47, y el p-valor ajustado de 0.0477 indica que existen diferencias significativas entre estas dos regiones.</p>
+<p><strong>Conclusión:</strong> El análisis sugiere que la región sureste tiene cargos significativamente más bajos que la región suroeste.</p>
+</section>
+</section>
+<section id="discusion-final">
+<h2><strong>5. Discusión Final:</strong><a class="headerlink" href="#discusion-final" title="Link to this heading">#</a></h2>
+<section id="factores-mas-influyentes-en-los-cargos">
+<h3><strong>5.1. Factores mas Influyentes en los Cargos:</strong><a class="headerlink" href="#factores-mas-influyentes-en-los-cargos" title="Link to this heading">#</a></h3>
+<p><strong>Ser fumador (smoker):</strong> Es el factor más determinante. Los fumadores pagan cargos que pueden ser hasta 4–5 veces más altos que los no fumadores.</p>
+<p><strong>Índice de Masa Corporal (bmi):</strong> El sobrepeso y obesidad incrementan significativamente los costos médicos.</p>
+<p><strong>Edad (age):</strong> A mayor edad, mayor riesgo y, por tanto, mayores cargos médicos.</p>
+</section>
+<section id="recomendaciones-practicas-para-una-aseguradora">
+<h3><strong>5.2. Recomendaciones Practicas para una aseguradora:</strong><a class="headerlink" href="#recomendaciones-practicas-para-una-aseguradora" title="Link to this heading">#</a></h3>
+<p><strong>Políticas de prevención</strong></p>
+<ul class="simple">
+<li><p>Implementar programas de bienestar y control de tabaquismo.</p></li>
+<li><p>Incentivar hábitos saludables (nutrición, ejercicio, chequeos periódicos).</p></li>
+</ul>
+<p><strong>Segmentación de clientes</strong></p>
+<ul class="simple">
+<li><p>Diseñar planes diferenciados según el nivel de riesgo (edad, fumador, BMI).</p></li>
+<li><p>Ofrecer primas más bajas a quienes mantengan un estilo de vida saludable.</p></li>
+</ul>
+<p><strong>Educación y fidelización</strong></p>
+<ul class="simple">
+<li><p>Ofrecer programas educativos y recompensas a clientes que mejoren sus indicadores de salud.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="markdown.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Actividad #1 (Python): Análisis de costos de seguros médicos</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-cargue-de-datos"><strong>1. Librerias y Cargue de Datos</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones"><strong>1.1. Funciones:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploracion-basica"><strong>2. Exploración Basica:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#valores-unicos"><strong>2.1. Valores Unicos</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#valores-faltantes"><strong>2.2. Valores Faltantes:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-despcriptivo-eda"><strong>3. Análisis Despcriptivo (EDA):</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-variables-numericas"><strong>3.1. Resumen Variables Numéricas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resumen-variables-categoricas"><strong>3.2. Resumen Variables Categoricas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pruebas-de-normalidad"><strong>3.3. Pruebas de Normalidad:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histogramas"><strong>3.4. Histogramas:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots"><strong>3.5. Boxplots:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots-cruzados"><strong>3.5.1 Boxplots Cruzados:</strong></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplots-individuales"><strong>3.5.2. Boxplots Individuales:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correlacion"><strong>3.6. Correlación:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scarletplot"><strong>3.7. ScarletPlot:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contrastacion-de-hipotesis"><strong>4. Contrastación de Hipótesis:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existen-diferencias-significativas-en-los-cargos-segun-habito-de-fumar"><strong>4.1. ¿Existen diferencias significativas en los cargos según hábito de fumar?</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existen-diferencias-de-cargos-entre-regiones"><strong>4.2. ¿Existen diferencias de cargos entre regiones?</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discusion-final"><strong>5. Discusión Final:</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#factores-mas-influyentes-en-los-cargos"><strong>5.1. Factores mas Influyentes en los Cargos:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recomendaciones-practicas-para-una-aseguradora"><strong>5.2. Recomendaciones Practicas para una aseguradora:</strong></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Guirlessa De la Hoz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

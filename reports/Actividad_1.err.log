@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\jupyter_core\utils\__init__.py", line 154, in wrapped
+    asyncio.get_running_loop()
+RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
+    executenb(
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\nbclient\client.py", line 1319, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\jupyter_core\utils\__init__.py", line 158, in wrapped
+    return loop.run_until_complete(inner)
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\asyncio\base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\Usuario\miniconda3\envs\DataViz_venv\lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+# 2. HEATMAP AVANZADO CON SIGNIFICANCIA ESTADÍSTICA
+plt.figure(figsize=(14, 12))
+
+# Calcular valores p para las correlaciones
+p_matrix = np.zeros_like(correlation_matrix)
+for i in range(len(correlation_matrix.columns)):
+    for j in range(len(correlation_matrix.columns)):
+        if i != j:
+            corr, p_value = stats.pearsonr(df_corr.iloc[:, i], df_corr.iloc[:, j])
+            p_matrix[i, j] = p_value
+        else:
+            p_matrix[i, j] = 1
+
+# Crear anotaciones con asteriscos para significancia
+annot_matrix = correlation_matrix.copy().round(2).astype(str)
+for i in range(len(correlation_matrix.columns)):
+    for j in range(len(correlation_matrix.columns)):
+        if i != j:
+            if p_matrix[i, j] < 0.001:
+                annot_matrix.iloc[i, j] += '***'
+            elif p_matrix[i, j] < 0.01:
+                annot_matrix.iloc[i, j] += '**'
+            elif p_matrix[i, j] < 0.05:
+                annot_matrix.iloc[i, j] += '*'
+
+heatmap = sns.heatmap(correlation_matrix, 
+                     mask=mask,
+                     annot=annot_matrix, 
+                     fmt='',
+                     cmap='coolwarm', 
+                     center=0,
+                     square=True, 
+                     linewidths=0.5,
+                     cbar_kws={"shrink": 0.8, "label": "Coeficiente de Correlación"},
+                     annot_kws={'size': 9, 'weight': 'bold'})
+
+plt.title('Mapa de Correlación con Significancia Estadística\n*** p < 0.001, ** p < 0.01, * p < 0.05', 
+          fontsize=16, fontweight='bold', pad=20)
+plt.xticks(rotation=45, ha='right')
+plt.yticks(rotation=0)
+plt.tight_layout()
+plt.show()
+------------------
+
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mNameError[0m                                 Traceback (most recent call last)
+Cell [1;32mIn[30], line 27[0m
+[0;32m     23[0m             [38;5;28;01melif[39;00m p_matrix[i, j] [38;5;241m<[39m [38;5;241m0.05[39m:
+[0;32m     24[0m                 annot_matrix[38;5;241m.[39miloc[i, j] [38;5;241m+[39m[38;5;241m=[39m [38;5;124m'[39m[38;5;124m*[39m[38;5;124m'[39m
+[0;32m     26[0m heatmap [38;5;241m=[39m sns[38;5;241m.[39mheatmap(correlation_matrix, 
+[1;32m---> 27[0m                      mask[38;5;241m=[39m[43mmask[49m,
+[0;32m     28[0m                      annot[38;5;241m=[39mannot_matrix, 
+[0;32m     29[0m                      fmt[38;5;241m=[39m[38;5;124m'[39m[38;5;124m'[39m,
+[0;32m     30[0m                      cmap[38;5;241m=[39m[38;5;124m'[39m[38;5;124mcoolwarm[39m[38;5;124m'[39m, 
+[0;32m     31[0m                      center[38;5;241m=[39m[38;5;241m0[39m,
+[0;32m     32[0m                      square[38;5;241m=[39m[38;5;28;01mTrue[39;00m, 
+[0;32m     33[0m                      linewidths[38;5;241m=[39m[38;5;241m0.5[39m,
+[0;32m     34[0m                      cbar_kws[38;5;241m=[39m{[38;5;124m"[39m[38;5;124mshrink[39m[38;5;124m"[39m: [38;5;241m0.8[39m, [38;5;124m"[39m[38;5;124mlabel[39m[38;5;124m"[39m: [38;5;124m"[39m[38;5;124mCoeficiente de Correlación[39m[38;5;124m"[39m},
+[0;32m     35[0m                      annot_kws[38;5;241m=[39m{[38;5;124m'[39m[38;5;124msize[39m[38;5;124m'[39m: [38;5;241m9[39m, [38;5;124m'[39m[38;5;124mweight[39m[38;5;124m'[39m: [38;5;124m'[39m[38;5;124mbold[39m[38;5;124m'[39m})
+[0;32m     37[0m plt[38;5;241m.[39mtitle([38;5;124m'[39m[38;5;124mMapa de Correlación con Significancia Estadística[39m[38;5;130;01m\n[39;00m[38;5;124m*** p < 0.001, ** p < 0.01, * p < 0.05[39m[38;5;124m'[39m, 
+[0;32m     38[0m           fontsize[38;5;241m=[39m[38;5;241m16[39m, fontweight[38;5;241m=[39m[38;5;124m'[39m[38;5;124mbold[39m[38;5;124m'[39m, pad[38;5;241m=[39m[38;5;241m20[39m)
+[0;32m     39[0m plt[38;5;241m.[39mxticks(rotation[38;5;241m=[39m[38;5;241m45[39m, ha[38;5;241m=[39m[38;5;124m'[39m[38;5;124mright[39m[38;5;124m'[39m)
+
+[1;31mNameError[0m: name 'mask' is not defined
+
